@@ -1,0 +1,24 @@
+name: decode-icons
+on:
+  push:
+    paths:
+      - 'icons/*.b64'
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode base64 icons to PNG
+        run: |
+          set -e
+          shopt -s nullglob
+          files=(icons/*.png.b64)
+          [ ${#files[@]} -eq 0 ] && exit 0
+          for f in "${files[@]}"; do base64 -d "$f" > "${f%.b64}"; git rm -q "$f"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Decode PNG icons"
+          git push
