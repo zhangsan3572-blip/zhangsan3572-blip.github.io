@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="日课">
+  <title>日课</title>
+  
+  <defs>
+    <clipPath id="card">
+      <rect x="80" y="120" width="352" height="312" rx="32"/>
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" fill="#f4ebdd"/>
+  <g transform="translate(256 256) scale(0.86) translate(-256 -256)">
+    
+  <rect x="80" y="128" width="352" height="312" rx="32" fill="#e5d3be"/>
+  <rect x="160" y="96" width="16" height="40" rx="8" fill="#c9a67c"/>
+  <rect x="248" y="96" width="16" height="40" rx="8" fill="#c9a67c"/>
+  <rect x="336" y="96" width="16" height="40" rx="8" fill="#c9a67c"/>
+  <g clip-path="url(#card)">
+    <rect x="80" y="120" width="352" height="312" fill="#fff9f1"/>
+    <rect x="80" y="120" width="352" height="64" fill="#eadcc4"/>
+    <rect x="80" y="180" width="352" height="4" fill="#e0cdb4"/>
+    <rect x="120" y="208" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="160" y="208" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="200" y="208" width="32" height="32" rx="8" fill="#245c40"/>
+    <rect x="240" y="208" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="280" y="208" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="320" y="208" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="360" y="208" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="120" y="248" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="160" y="248" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="200" y="248" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="240" y="248" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="280" y="248" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="320" y="248" width="32" height="32" rx="8" fill="#2c5f78"/>
+    <rect x="360" y="248" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="120" y="288" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="160" y="288" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="200" y="288" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="240" y="288" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="280" y="288" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="320" y="288" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="360" y="288" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="120" y="328" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="160" y="328" width="32" height="32" rx="8" fill="#7a4c30"/>
+    <rect x="200" y="328" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="240" y="328" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="280" y="328" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="320" y="328" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="360" y="328" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="120" y="368" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="160" y="368" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="200" y="368" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="240" y="368" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="280" y="368" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="320" y="368" width="32" height="32" rx="8" fill="#efe2d2"/>
+    <rect x="360" y="368" width="32" height="32" rx="8" fill="#efe2d2"/>
+  </g>
+  </g>
+</svg>
