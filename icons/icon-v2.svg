@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="日课">
+  <title>日课</title>
+  <desc>App icon for 日课. Warm paper field with a chunky calendar card, binder rings, and a six-day checked streak in pine, sea, and clay. Core graphic sits in the central 80% safe zone.</desc>
+  <defs>
+    <clipPath id="card">
+      <rect x="176" y="212" width="672" height="648" rx="92"/>
+    </clipPath>
+  </defs>
+
+  <!-- Full-bleed warm paper. No transparency. -->
+  <rect width="1024" height="1024" fill="#f4ebdd"/>
+
+  <!-- Soft shelf shadow, inside the safe zone -->
+  <rect x="176" y="236" width="672" height="648" rx="92" fill="#e0cdb4"/>
+
+  <!-- Calendar card: body and header as large flat color blocks -->
+  <rect x="176" y="212" width="672" height="648" rx="92" fill="#fff9f1"/>
+  <g clip-path="url(#card)">
+    <rect x="176" y="212" width="672" height="156" fill="#d4b896"/>
+  </g>
+
+  <!-- Chunky binder rings -->
+  <rect x="316" y="158" width="64" height="112" rx="32" fill="#7a4c30"/>
+  <rect x="480" y="158" width="64" height="112" rx="32" fill="#7a4c30"/>
+  <rect x="644" y="158" width="64" height="112" rx="32" fill="#7a4c30"/>
+
+  <!-- 4x3 grid. A growing six-day streak, then open days ahead. -->
+  <!-- Row 1 -->
+  <rect x="230" y="396" width="120" height="120" rx="28" fill="#245c40"/>
+  <rect x="378" y="396" width="120" height="120" rx="28" fill="#245c40"/>
+  <rect x="526" y="396" width="120" height="120" rx="28" fill="#2c5f78"/>
+  <rect x="674" y="396" width="120" height="120" rx="28" fill="#2c5f78"/>
+  <!-- Row 2 -->
+  <rect x="230" y="544" width="120" height="120" rx="28" fill="#7a4c30"/>
+  <rect x="378" y="544" width="120" height="120" rx="28" fill="#7a4c30"/>
+  <rect x="526" y="544" width="120" height="120" rx="28" fill="#efe2d2"/>
+  <rect x="674" y="544" width="120" height="120" rx="28" fill="#efe2d2"/>
+  <!-- Row 3 -->
+  <rect x="230" y="692" width="120" height="120" rx="28" fill="#efe2d2"/>
+  <rect x="378" y="692" width="120" height="120" rx="28" fill="#efe2d2"/>
+  <rect x="526" y="692" width="120" height="120" rx="28" fill="#efe2d2"/>
+  <rect x="674" y="692" width="120" height="120" rx="28" fill="#efe2d2"/>
+
+  <!-- Thick cream checks on the completed streak -->
+  <g fill="none" stroke="#fff9f1" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M258,458 L278,482 L322,422"/>
+    <path d="M406,458 L426,482 L470,422"/>
+    <path d="M554,458 L574,482 L618,422"/>
+    <path d="M702,458 L722,482 L766,422"/>
+    <path d="M258,606 L278,630 L322,570"/>
+    <path d="M406,606 L426,630 L470,570"/>
+  </g>
+</svg>

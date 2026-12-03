@@ -1,4 +1,4 @@
-const CACHE = "rike-shell-v3";
+const CACHE = "rike-shell-v4";
 
 const ASSETS = [
   "./",
@@ -7,12 +7,11 @@ const ASSETS = [
   "./app.js",
   "./store.js",
   "./manifest.webmanifest",
-  "./icons/icon.svg",
-  "./icons/icon-maskable.svg",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png",
+  "./icons/icon-v2.svg",
+  "./icons/icon-192-v2.png",
+  "./icons/icon-512-v2.png",
+  "./icons/icon-maskable-512-v2.png",
+  "./icons/apple-touch-icon-v2.png",
 ];
 
 self.addEventListener("install", (event) => {
