@@ -191,9 +191,10 @@ function normalize(raw) {
   return { version: 1, habits, checks };
 }
 
-export function loadState(storage = browserStorage()) {
+export function loadState(storage) {
   try {
-    const raw = storage.getItem(STORAGE_KEY);
+    const store = storage ?? browserStorage();
+    const raw = store.getItem(STORAGE_KEY);
     if (!raw) return emptyState();
     return normalize(JSON.parse(raw));
   } catch {

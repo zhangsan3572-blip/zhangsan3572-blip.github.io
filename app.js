@@ -705,4 +705,8 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
 
+if (navigator.storage?.persist) {
+  navigator.storage.persist().catch(() => {});
+}
+
 render();
