@@ -1,4 +1,4 @@
-const CACHE = "rike-shell-v2";
+const CACHE = "rike-shell-v3";
 
 const ASSETS = [
   "./",

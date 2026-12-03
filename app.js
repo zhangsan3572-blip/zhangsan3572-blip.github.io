@@ -57,6 +57,12 @@ function isStandalone() {
   );
 }
 
+const WIDE_QUERY = "(min-width: 768px)";
+
+function isWideLayout() {
+  return window.matchMedia(WIDE_QUERY).matches;
+}
+
 function esc(value) {
   return String(value).replace(/[&<>"']/g, (ch) => ({
     "&": "&amp;",
@@ -125,8 +131,12 @@ function render(options = {}) {
   const today = new Date();
   const state = loadState();
   const focusSelector = options.keepScroll ? captureFocus() : null;
-  const scroller = app.querySelector(".scroller");
-  const scrollTop = options.keepScroll && scroller ? scroller.scrollTop : 0;
+  const savedScroll = options.keepScroll
+    ? [...app.querySelectorAll(".scroller")].map((el) => ({
+        pane: el.dataset.pane || "",
+        top: el.scrollTop,
+      }))
+    : [];
   const popId = ui.popId;
   ui.popId = null;
   ui.todayKey = localDateKey(today);
@@ -138,8 +148,7 @@ function render(options = {}) {
 
   app.innerHTML = shell(state, today, selected, popId);
 
-  const nextScroller = app.querySelector(".scroller");
-  if (nextScroller && options.keepScroll) nextScroller.scrollTop = scrollTop;
+  if (savedScroll.length) restoreScroll(savedScroll);
 
   const input = app.querySelector("[data-autofocus]");
   if (input) {
@@ -151,12 +160,61 @@ function render(options = {}) {
   }
 }
 
+function restoreScroll(saved) {
+  const scrollers = [...app.querySelectorAll(".scroller")];
+  for (const item of saved) {
+    const match = item.pane
+      ? scrollers.find((el) => el.dataset.pane === item.pane)
+      : scrollers.find((el) => (el.dataset.pane || "") === (ui.screen === "stats" ? "stats" : "today"))
+        || scrollers[0];
+    if (match) match.scrollTop = item.top;
+  }
+}
+
 function shell(state, today, selected, popId) {
   const screen = ui.screen;
   const sheetOpen = Boolean(ui.sheet);
+  const inert = sheetOpen ? "inert" : "";
+  const saveError = ui.saveError
+    ? `<p class="save-error" role="alert">${esc(ui.saveError)}</p>`
+    : "";
+
+  if (isWideLayout()) {
+    return `
+    <div class="shell" data-layout="split" data-screen="${screen}" data-today="${esc(ui.todayKey)}" data-empty="${state.habits.length === 0}">
+      <header class="top" ${inert}>
+        <div class="title-row">
+          <div class="brand">
+            <h1>日课</h1>
+          </div>
+          <button type="button" class="add-btn" data-action="open-add">${iconPlus()}<span>添加</span></button>
+        </div>
+        <p class="date-line">${esc(formatDateLine(today))}</p>
+        ${progressBlock(state, today)}
+        ${saveError}
+      </header>
+      <div class="panes">
+        <section class="pane pane-today" aria-labelledby="pane-today-title">
+          <h2 id="pane-today-title" class="pane-title">今日</h2>
+          <div class="scroller" data-pane="today" ${inert}>
+            ${todayView(state, today, popId)}
+          </div>
+        </section>
+        <section class="pane pane-stats" aria-labelledby="pane-stats-title">
+          <h2 id="pane-stats-title" class="pane-title">统计</h2>
+          <div class="scroller" data-pane="stats" ${inert}>
+            ${statsView(state, today, selected)}
+          </div>
+        </section>
+      </div>
+      ${sheetMarkup(state)}
+    </div>
+  `;
+  }
+
   return `
     <div class="shell" data-screen="${screen}" data-today="${esc(ui.todayKey)}" data-empty="${state.habits.length === 0}">
-      <header class="top" ${sheetOpen ? "inert" : ""}>
+      <header class="top" ${inert}>
         <div class="title-row">
           <div class="brand">
             <h1>日课</h1>
@@ -166,12 +224,12 @@ function shell(state, today, selected, popId) {
         <p class="date-line">${esc(formatDateLine(today))}</p>
         ${screen === "today" ? progressBlock(state, today) : ""}
       </header>
-      <main class="scroller" ${sheetOpen ? "inert" : ""}>
+      <main class="scroller" ${inert}>
         <h2 class="sr-only">${screen === "today" ? "今日" : "统计"}</h2>
-        ${ui.saveError ? `<p class="save-error" role="alert">${esc(ui.saveError)}</p>` : ""}
+        ${saveError}
         ${screen === "today" ? todayView(state, today, popId) : statsView(state, today, selected)}
       </main>
-      <nav class="nav" aria-label="主要" ${sheetOpen ? "inert" : ""}>
+      <nav class="nav" aria-label="主要" ${inert}>
         <button type="button" data-action="nav-today" ${screen === "today" ? 'aria-current="page"' : ""}>
           ${iconToday()}<span>今日</span>
         </button>
@@ -636,6 +694,11 @@ setInterval(() => {
 const standaloneQuery = window.matchMedia("(display-mode: standalone)");
 standaloneQuery.addEventListener?.("change", () => {
   if (!ui.sheet) render({ keepScroll: true });
+});
+
+const wideQuery = window.matchMedia(WIDE_QUERY);
+wideQuery.addEventListener?.("change", () => {
+  render({ keepScroll: true });
 });
 
 if ("serviceWorker" in navigator) {

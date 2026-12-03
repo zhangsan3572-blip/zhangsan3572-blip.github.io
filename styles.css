@@ -731,21 +731,85 @@ h1 {
   color: var(--ink);
 }
 
-@media (min-width: 760px) {
-  body {
-    background:
-      radial-gradient(900px 420px at 50% -10%, rgba(255, 249, 241, 0.7), transparent 50%),
-      #e7d8c4;
+.shell[data-layout="split"] .panes {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.shell[data-layout="split"] .pane {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell[data-layout="split"] .pane-today {
+  border-right: 1px solid var(--line);
+}
+
+.shell[data-layout="split"] .pane-title {
+  margin: 0;
+  padding: 2px 20px 10px;
+  font-size: 15px;
+  font-weight: 700;
+  flex: none;
+}
+
+.shell[data-layout="split"] .pane .scroller {
+  flex: 1;
+  min-height: 0;
+}
+
+@media (min-width: 768px) {
+  .shell[data-layout="split"] {
+    width: min(1200px, 100%);
+    height: 100vh;
+    height: 100dvh;
+    margin: 0 auto;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
   }
 
-  .shell {
-    width: min(440px, calc(100% - 48px));
-    height: calc(100vh - 48px);
-    height: calc(100dvh - 48px);
-    margin: 24px auto;
-    border-radius: 28px;
-    border: 1px solid rgba(255, 248, 240, 0.85);
-    box-shadow: 0 24px 60px rgba(80, 50, 24, 0.14);
+  .shell[data-layout="split"] .top {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .shell[data-layout="split"] .pane-today,
+  .shell[data-layout="split"] .pane-stats {
+    container-type: inline-size;
+    container-name: pane;
+  }
+
+  .shell[data-layout="split"] .pane .scroller {
+    padding: 4px 20px 28px;
+  }
+
+  .shell[data-layout="split"] .sheet {
+    left: 50%;
+    right: auto;
+    width: min(420px, calc(100% - 48px));
+    transform: translateX(-50%);
+    border-radius: 24px 24px 16px 16px;
+    animation-name: rise-center;
+  }
+
+  @keyframes rise-center {
+    from { transform: translateX(-50%) translateY(16px); }
+    to { transform: translateX(-50%) translateY(0); }
+  }
+}
+
+@container pane (min-width: 440px) {
+  .habits,
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
 }
 
